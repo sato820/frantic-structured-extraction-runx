@@ -1,0 +1,25 @@
+﻿{
+  "schema": "runx.verify_verdict.v1",
+  "receipt_id": "sha256:1cd857056490560b5f6270a898b830801ab19bc5324ccf4665622b6d834a0f3e",
+  "valid": true,
+  "digest": {
+    "status": "valid",
+    "expected": "sha256:09da306993cc9c7994a444d653ee91a6601b875648edccfe9418749650a01e68",
+    "actual": "sha256:09da306993cc9c7994a444d653ee91a6601b875648edccfe9418749650a01e68"
+  },
+  "content_address": {
+    "status": "valid",
+    "expected": "sha256:1cd857056490560b5f6270a898b830801ab19bc5324ccf4665622b6d834a0f3e",
+    "actual": "sha256:1cd857056490560b5f6270a898b830801ab19bc5324ccf4665622b6d834a0f3e"
+  },
+  "signature": {
+    "mode": "production",
+    "status": "valid",
+    "kid": "runx-local-sato820-codex-20260617"
+  },
+  "lineage": {
+    "status": "unverified",
+    "message": "single receipt verification cannot prove receipt-tree lineage"
+  },
+  "findings": []
+}

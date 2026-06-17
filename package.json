@@ -1,0 +1,26 @@
+{
+  "name": "structured-extraction",
+  "version": "0.1.0",
+  "description": "Governed runx skill for extracting schema-validated JSON from messy HTML or text.",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "runx doctor --json",
+    "run:sample": "runx skill . --input sources_path=fixtures/real-inputs/sources.json --input min_records=2 --receipt-dir receipts --json",
+    "validate:output": "node scripts/validate-output.mjs artifacts/extracted.json dist/packets/document-set.v1.schema.json",
+    "runx:list": "runx list --json",
+    "runx:doctor": "runx doctor --json",
+    "runx:dev": "runx dev --lane deterministic --json",
+    "prepublishOnly": "runx doctor --json"
+  },
+  "runx": {
+    "packets": [
+      "./dist/packets/*.schema.json"
+    ]
+  },
+  "devDependencies": {
+    "@runxhq/cli": "^0.6.1"
+  }
+}

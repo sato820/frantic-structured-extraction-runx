@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.runx.dev/structured/extraction/document-set/v1.json",
+  "x-runx-packet-id": "structured.extraction.document_set.v1",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "generated_at",
+    "source_count",
+    "schema_valid",
+    "validation_errors",
+    "records",
+    "validation"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "https://schemas.runx.dev/structured/extraction/document-set/v1.json"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "source_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_valid": {
+      "type": "boolean"
+    },
+    "validation_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "validator",
+        "schema_path",
+        "valid",
+        "checked_at"
+      ],
+      "properties": {
+        "validator": {
+          "type": "string"
+        },
+        "schema_path": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "checked_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_uri",
+        "content_type",
+        "title",
+        "description",
+        "canonical_url",
+        "published_at",
+        "authors",
+        "headings",
+        "links",
+        "facts",
+        "extraction_method",
+        "source_sha256",
+        "confidence"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "canonical_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "headings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "extraction_method": {
+          "enum": [
+            "html-metadata",
+            "text-structure"
+          ]
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "href",
+        "text"
+      ],
+      "properties": {
+        "href": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "rel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "name",
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

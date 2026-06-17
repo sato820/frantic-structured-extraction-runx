@@ -1,0 +1,75 @@
+skill: structured-extraction
+
+runners:
+  default:
+    default: true
+    type: graph
+    inputs:
+      sources_path:
+        type: string
+        required: true
+        description: Path to a JSON file containing real HTML/text source snapshots.
+      min_records:
+        type: integer
+        required: false
+        default: 1
+        description: Minimum number of source records that must validate.
+    outputs:
+      document_set:
+        type: object
+        packet: structured.extraction.document_set.v1
+        required: true
+      validation_report:
+        type: object
+        required: true
+    artifacts:
+      emits:
+        - document_set
+        - validation_report
+      wrap_as: structured_extraction_result
+    runx:
+      allowed_tools:
+        - structured.extract
+      scopes:
+        - fs:read
+        - fs:write
+      sandbox:
+        profile: workspace-write
+        require_enforcement: false
+        cwd_policy: skill-directory
+        writable_paths:
+          - artifacts
+    execution:
+      disposition: completed
+      outcome_state: complete
+      outcome:
+        code: schema_validated_extraction
+        summary: Extract messy HTML/text snapshots into schema-validated JSON records.
+    runtime:
+      node: ">=20"
+    risk:
+      mutates_workspace_artifacts: true
+      network: false
+    retry:
+      max_attempts: 1
+    graph:
+      name: structured-extraction
+      steps:
+        - id: extract
+          label: Extract schema-validated document metadata
+          tool: structured.extract
+          inputs:
+            sources_path: fixtures/real-inputs/sources.json
+            min_records: 2
+          scopes:
+            - fs:read
+            - fs:write
+          artifacts:
+            emits:
+              - document_set
+              - validation_report
+            wrap_as: structured_extraction_result
+          policy:
+            purpose: Convert real messy HTML/text snapshots into clean JSON and validate the output schema.
+            no_network_required: true
+            public_artifacts_only: true

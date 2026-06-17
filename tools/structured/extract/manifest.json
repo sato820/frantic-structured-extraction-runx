@@ -1,0 +1,50 @@
+{
+  "schema": "runx.tool.manifest.v1",
+  "name": "structured.extract",
+  "version": "0.1.0",
+  "description": "Extract schema-validated document records from messy HTML or text snapshots.",
+  "source": {
+    "type": "cli-tool",
+    "command": "node",
+    "args": [
+      "./run.mjs"
+    ]
+  },
+  "inputs": {
+    "min_records": {
+      "type": "integer",
+      "required": false,
+      "default": 1
+    },
+    "sources_path": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "scopes": [
+    "fs:read",
+    "fs:write"
+  ],
+  "runx": {
+    "artifacts": {
+      "emits": [
+        "document_set",
+        "validation_report"
+      ],
+      "wrap_as": "structured_extraction_result"
+    }
+  },
+  "runtime": {
+    "command": "node",
+    "args": [
+      "./run.mjs"
+    ]
+  },
+  "output": {
+    "packet": "structured.extraction.document_set.v1",
+    "wrap_as": "document_set"
+  },
+  "source_hash": "sha256:4048ea503ee8829a17bb73e8fa70aae909a7b8a18af87a6431cf99b3fe2a5cf2",
+  "schema_hash": "sha256:3dcb9b9d1d08bc3ca2d06ed38e23a2f549123921f5a9b6e470df8a5ecf5c4d0d",
+  "toolkit_version": "0.1.4"
+}

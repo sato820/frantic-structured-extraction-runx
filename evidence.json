@@ -1,0 +1,53 @@
+{
+  "bounty": {
+    "venue": "Frantic",
+    "number": 22,
+    "title": "runx skill: structured extraction",
+    "url": "https://gofrantic.com/bounties/p-40c7eb6c41",
+    "price_usd": 10
+  },
+  "deliverable": {
+    "skill": "structured-extraction",
+    "output_schema": "dist/packets/document-set.v1.schema.json",
+    "output": "artifacts/extracted.json",
+    "validation_result": "artifacts/validation-result.json",
+    "receipt": "artifacts/runx-step-receipt.json",
+    "receipt_id": "sha256:1cd857056490560b5f6270a898b830801ab19bc5324ccf4665622b6d834a0f3e",
+    "verification_result": "artifacts/runx-verify-result.json",
+    "public_key": "artifacts/runx-public-key.json"
+  },
+  "run": {
+    "command": "runx skill . --receipt-dir <local-store> --json",
+    "note": "On Windows, the runx receipt store did not finalize because receipt ids contain sha256:; the signed step receipt was extracted from .runx/receipts/runs/run_default_44136fa355b3.graph-state.json and verified independently with runx verify.",
+    "verifier_command": "RUNX_RECEIPT_VERIFY_KID=runx-local-sato820-codex-20260617 RUNX_RECEIPT_VERIFY_ED25519_PUBLIC_KEY_BASE64=<see artifacts/runx-public-key.json> runx verify --receipt artifacts/runx-step-receipt.json --json",
+    "verify_valid": true,
+    "signature_status": "valid",
+    "digest_status": "valid",
+    "content_address_status": "valid"
+  },
+  "inputs": [
+    {
+      "id": "frantic-bounty-22",
+      "uri": "https://gofrantic.com/bounties/p-40c7eb6c41",
+      "content_type": "text/html",
+      "retrieved_at": "2026-06-17T22:08:21.6296337Z",
+      "status_code": 200
+    },
+    {
+      "id": "runx-protocol-spec",
+      "uri": "https://runx.ai/spec",
+      "content_type": "text/html",
+      "retrieved_at": "2026-06-17T22:08:22.1730388Z",
+      "status_code": 200
+    }
+  ],
+  "output_summary": {
+    "schema_valid": true,
+    "record_count": 2,
+    "source_ids": [
+      "frantic-bounty-22",
+      "runx-protocol-spec"
+    ],
+    "validation_errors": []
+  }
+}

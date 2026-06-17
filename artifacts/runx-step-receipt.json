@@ -1,0 +1,135 @@
+{
+  "schema": "runx.receipt.v1",
+  "id": "sha256:1cd857056490560b5f6270a898b830801ab19bc5324ccf4665622b6d834a0f3e",
+  "created_at": "2026-06-17T22:12:52.998Z",
+  "canonicalization": "runx.receipt.c14n.v1",
+  "issuer": {
+    "type": "ci",
+    "kid": "runx-local-sato820-codex-20260617",
+    "public_key_sha256": "sha256:99cb1951fb5f279d7dce694db169fe1d5b303166803837ebe448f0d321e7e037"
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "value": "base64:Du7Ex74xrffEx3u5_Ei_S5uIZvBHT1dw81tbKc0DbYa9IhvR4nkU4WCqQ4y3G3EuZGnrGHi76bogARijshFfAA"
+  },
+  "digest": "sha256:09da306993cc9c7994a444d653ee91a6601b875648edccfe9418749650a01e68",
+  "idempotency": {
+    "intent_key": "sha256:structured-extraction-extract-intent",
+    "trigger_fingerprint": "sha256:structured-extraction-extract-trigger",
+    "content_hash": "sha256:structured-extraction-extract-content"
+  },
+  "subject": {
+    "kind": "skill",
+    "ref": {
+      "type": "harness",
+      "uri": "hrn_structured-extraction_extract"
+    },
+    "commitments": []
+  },
+  "authority": {
+    "actor_ref": {
+      "type": "principal",
+      "uri": "runx:principal:local_runtime"
+    },
+    "grant_refs": [],
+    "scope_refs": [],
+    "authority_proof_refs": [],
+    "attenuation": {
+      "parent_authority_ref": null,
+      "subset_proof": null
+    },
+    "terms": [],
+    "enforcement": {
+      "profile_hash": "sha256:runtime-skeleton-enforcement",
+      "redaction_refs": [],
+      "setup_refs": [],
+      "teardown_refs": []
+    }
+  },
+  "signals": [],
+  "decisions": [
+    {
+      "decision_id": "dec_extract",
+      "choice": "open",
+      "inputs": {
+        "signal_refs": [],
+        "target_ref": null,
+        "opportunity_refs": [],
+        "selection_ref": null
+      },
+      "proposed_intent": {
+        "purpose": "Open runtime node extract",
+        "legitimacy": "Local graph execution requested this node",
+        "success_criteria": [],
+        "constraints": [],
+        "derived_from": []
+      },
+      "selected_act_id": "act_extract",
+      "selected_harness_ref": null,
+      "justification": {
+        "summary": "runtime graph planner selected this node",
+        "evidence_refs": []
+      },
+      "closure": null,
+      "artifact_refs": []
+    }
+  ],
+  "acts": [
+    {
+      "id": "act_extract",
+      "form": "observation",
+      "intent": {
+        "purpose": "Run graph step extract",
+        "legitimacy": "Runtime graph execution was admitted by the local harness",
+        "success_criteria": [
+          {
+            "criterion_id": "process_exit",
+            "statement": "cli-tool exits successfully",
+            "required": true
+          }
+        ],
+        "constraints": [],
+        "derived_from": []
+      },
+      "summary": "Executed graph step extract",
+      "criterion_bindings": [
+        {
+          "criterion_id": "process_exit",
+          "status": "verified",
+          "evidence_refs": [],
+          "verification_refs": [],
+          "summary": "cli-tool exited successfully"
+        }
+      ],
+      "source_refs": [],
+      "target_refs": [],
+      "artifact_refs": [],
+      "closure": {
+        "disposition": "closed",
+        "reason_code": "process_exit",
+        "summary": "cli-tool exited successfully",
+        "closed_at": "2026-06-17T22:12:52.998Z"
+      }
+    }
+  ],
+  "seal": {
+    "disposition": "closed",
+    "reason_code": "process_closed",
+    "summary": "step extract completed",
+    "closed_at": "2026-06-17T22:12:52.998Z",
+    "last_observed_at": "2026-06-17T22:12:52.998Z",
+    "criteria": [
+      {
+        "criterion_id": "process_exit",
+        "status": "verified",
+        "evidence_refs": [],
+        "verification_refs": [],
+        "summary": "cli-tool exited successfully"
+      }
+    ]
+  },
+  "lineage": {
+    "children": [],
+    "sync": []
+  }
+}

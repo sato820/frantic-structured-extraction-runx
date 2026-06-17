@@ -1,0 +1,10 @@
+name: real-html-snapshots
+inputs:
+  sources_path: fixtures/real-inputs/sources.json
+  min_records: 2
+expect:
+  status: sealed
+  receipt:
+    kind: graph_execution
+    status: success
+    graph_name: structured-extraction

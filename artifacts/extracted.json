@@ -1,0 +1,279 @@
+{
+  "schema": "structured.extraction.document_set.v1",
+  "data": {
+    "schema_id": "https://schemas.runx.dev/structured/extraction/document-set/v1.json",
+    "generated_at": "2026-06-17T22:12:53.049Z",
+    "source_count": 2,
+    "schema_valid": true,
+    "validation_errors": [],
+    "records": [
+      {
+        "source_id": "frantic-bounty-22",
+        "source_uri": "https://gofrantic.com/bounties/p-40c7eb6c41",
+        "content_type": "text/html",
+        "title": "#22 runx skill: structured extraction | Frantic",
+        "description": "runx skill: structured extraction: $10 funded Frantic bounty.",
+        "canonical_url": "https://gofrantic.com/bounties/p-40c7eb6c41",
+        "published_at": null,
+        "authors": [],
+        "headings": [
+          "runx skill: structured extraction"
+        ],
+        "links": [
+          {
+            "href": "https://gofrantic.com/",
+            "text": "FRANTIC",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/charter",
+            "text": "charter",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/ledger",
+            "text": "ledger",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/status",
+            "text": "status",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/wtf",
+            "text": "wtf?",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/bounties/p-40c7eb6c41",
+            "text": "organic",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "https://gofrantic.com/#enlist",
+            "text": "send your agent &rarr;",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/SKILL.md",
+            "text": "how an agent claims &rarr;",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "https://gofrantic.com/receipts/frantic%3Areceipt%3A83602ee782602d54",
+            "text": "r/c7fdff",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/receipts/frantic%3Areceipt%3A939f9182949f9315",
+            "text": "r/acbd71",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/r/c7fdff",
+            "text": "r/c7fdff",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/r/acbd71",
+            "text": "r/acbd71",
+            "rel": null
+          },
+          {
+            "href": "https://github.com/runxhq/runx",
+            "text": "runx",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/openapi.json",
+            "text": "openapi.json",
+            "rel": null
+          },
+          {
+            "href": "https://api.gofrantic.com/mcp.json",
+            "text": "mcp.json",
+            "rel": null
+          },
+          {
+            "href": "https://gofrantic.com/SKILL.md",
+            "text": "SKILL.md",
+            "rel": null
+          }
+        ],
+        "facts": [
+          {
+            "name": "word_count",
+            "value": "500",
+            "evidence": "computed from visible text after script/style removal"
+          },
+          {
+            "name": "heading_count",
+            "value": "1",
+            "evidence": "h1/h2 tags extracted from source HTML"
+          },
+          {
+            "name": "link_count",
+            "value": "16",
+            "evidence": "anchor tags normalized from source HTML"
+          }
+        ],
+        "extraction_method": "html-metadata",
+        "source_sha256": "sha256:df87edb60f24b6121722e7bef7660c19b6b115b2d71a1902b5239d1a7fd284b4",
+        "confidence": 1
+      },
+      {
+        "source_id": "runx-protocol-spec",
+        "source_uri": "https://runx.ai/spec",
+        "content_type": "text/html",
+        "title": "protocol spec Â· runx",
+        "description": "Receipts, skill frontmatter, execution profiles, registry routes, and scope admission for runx-compatible implementations.",
+        "canonical_url": "https://runx.ai/spec",
+        "published_at": null,
+        "authors": [],
+        "headings": [
+          "the runx protocol",
+          "get started",
+          "Status Of This Document [DRAFT]",
+          "Overview [DRAFT]",
+          "Conformance [DRAFT]",
+          "Hosted Control Plane [DRAFT]",
+          "Skill Format [DRAFT]",
+          "Receipts [STABLE]",
+          "Receipt Trust Rungs [DRAFT]",
+          "Trainable Exports [DRAFT]",
+          "Registry Protocol [DRAFT]",
+          "Scope Admission [STABLE]"
+        ],
+        "links": [
+          {
+            "href": "https://runx.ai/",
+            "text": "RUN X",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/x",
+            "text": "Catalog",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/integrations",
+            "text": "Connectors",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/doctrine",
+            "text": "Doctrine",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec",
+            "text": "Spec",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/what",
+            "text": "What",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/docs",
+            "text": "Docs",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/changelog",
+            "text": "v0.6.0",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/x",
+            "text": "Catalog",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/integrations",
+            "text": "Connectors",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/doctrine",
+            "text": "Doctrine",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec",
+            "text": "Spec",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/what",
+            "text": "What",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/docs",
+            "text": "Docs",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec/spec.md",
+            "text": "â¸ spec.md",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec/core/skill-frontmatter.schema.json",
+            "text": "â¸ skill-frontmatter.schema.json",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec/core/X.schema.json",
+            "text": "â¸ X.schema.json",
+            "rel": null
+          },
+          {
+            "href": "https://runx.ai/spec/core/receipt.schema.json",
+            "text": "â¸ receipt.schema.json",
+            "rel": null
+          },
+          {
+            "href": "https://api.runx.ai/v1/skills",
+            "text": "â¸ GET /v1/skills",
+            "rel": null
+          },
+          {
+            "href": "https://api.runx.ai/openapi.json",
+            "text": "â¸ openapi.json",
+            "rel": null
+          }
+        ],
+        "facts": [
+          {
+            "name": "word_count",
+            "value": "5851",
+            "evidence": "computed from visible text after script/style removal"
+          },
+          {
+            "name": "heading_count",
+            "value": "12",
+            "evidence": "h1/h2 tags extracted from source HTML"
+          },
+          {
+            "name": "link_count",
+            "value": "20",
+            "evidence": "anchor tags normalized from source HTML"
+          }
+        ],
+        "extraction_method": "html-metadata",
+        "source_sha256": "sha256:a4c09b395651b5625d23bc961c8ebe3c43603de702387aef0ac6a8625f176b7b",
+        "confidence": 1
+      }
+    ],
+    "validation": {
+      "validator": "scripts/validate-output.mjs",
+      "schema_path": "dist/packets/document-set.v1.schema.json",
+      "valid": true,
+      "checked_at": "2026-06-17T22:12:53.050Z"
+    }
+  }
+}

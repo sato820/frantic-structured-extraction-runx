@@ -1,0 +1,13 @@
+name: structured-extraction-real-sources
+lane: deterministic
+target:
+  kind: skill
+  ref: .
+inputs:
+  sources_path: fixtures/real-inputs/sources.json
+  min_records: 2
+expect:
+  status: sealed
+  outputs:
+    document_set:
+      matches_packet: structured.extraction.document_set.v1
